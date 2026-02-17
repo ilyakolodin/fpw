@@ -64,8 +64,8 @@
    Только маски без отчётов: в той же команде после `-bs 4` добавьте пробел и `--vskip`.
 
    **Визуализация «Surface»:** чтобы сохранить для каждого снимка картинку с длиной поверхности (красная кривая, длины сегментов, Surface Length, Avg Length), добавьте флаг `--save-surface`:
-   ```bash
-   python analysis.py images -o output/images -bs 4 --save-surface
+   ```python
+   !/usr/local/miniconda/envs/fpw-dl/bin/python analysis.py images -o output/images -bs 4 --save-surface
    ```
    Файлы появятся в `output/images/prediction/` с именами вида `good_surface.png` (по одному на каждое обработанное изображение). Просмотр в ноутбуке (в новой ячейке после запуска с `--save-surface`):
    ```python
