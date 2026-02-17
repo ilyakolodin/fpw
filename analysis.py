@@ -212,12 +212,10 @@ def process_post(in_dir, output, bulk=False, gs=None, check_files=None):
         lines, contours, lengths = process_membrane(membrane_layer)
 
         # optional: path to save surface visualization (as in the article)
-        # save to output/prediction so it appears next to masks and report
         save_surface_path = None
         if args.save_surface:
             base = os.path.splitext(os.path.basename(file))[0]
-            pred_dir = os.path.join(output, 'prediction')
-            save_surface_path = os.path.join(pred_dir, base + '_surface.png')
+            save_surface_path = os.path.join(output, 'prediction', base + '_surface.png')
 
         # process the slit layer using the membrane layer results
         slit_distances, avg_distance, slit_count, ind_attachments, actual_slits = process_slits(
