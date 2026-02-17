@@ -136,16 +136,12 @@ def process_post(in_dir, output, bulk=False, gs=None, check_files=None):
     Returns:
         dict: a dictionary of 
     """
-    # create the prediction folder for the images if we're not in bulk mode
-    # @TODO remove when tested
-    # if not bulk:
-    #     # note that in_dir is where the masks are located
-    #     # then the output folder is just the general output folder (not a specific prediction folder)
-    #     in_dir = os.path.join(output, 'prediction')
-
-    #     # add the last sep if it's not there
-    #     if in_dir[-1] != os.sep:
-    #         in_dir += os.sep
+    # In non-bulk mode masks are in output/prediction (written there by process_folder).
+    # We must read from there so the glob finds the .tiff files and post-processing runs.
+    if not bulk:
+        in_dir = os.path.join(output, 'prediction')
+        if in_dir[-1] != os.sep:
+            in_dir += os.sep
 
     def sort_unique_files(files):
         """ Gets the unique and sorted list of files with the hidden files removed """
